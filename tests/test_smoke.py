@@ -5,3 +5,4 @@ import pytest
 def test_saucedemo_opens(page: Page):
     page.goto("https://www.saucedemo.com")
     expect(page.get_by_text("Swag Labs")).to_be_visible()
+
