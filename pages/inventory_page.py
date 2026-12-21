@@ -1,5 +1,6 @@
 from playwright.sync_api import Page
 from pages.components.product_card import ProductCard
+from pages.components.header import HeaderComponent
 
 class InventoryPage:
     PATH = "/inventory.html"
@@ -8,6 +9,7 @@ class InventoryPage:
         self.page = page
         self.title = page.get_by_text("Products", exact=True)
         self.inventory_items = page.get_by_test_id("inventory-item")
+        self.header = HeaderComponent(page)
 
 
     def navigate(self):
@@ -18,6 +20,12 @@ class InventoryPage:
         root_locator = self.inventory_items.filter(has=self.page.get_by_text(name, exact=True))
         product_card = ProductCard(root_locator)
         return product_card
+    
+    def add_products_to_cart(self, product_names):
+        for product_name in product_names:
+            card = self.product_card(product_name)
+            card.add_to_cart()
+        return self
 
 
 
