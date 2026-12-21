@@ -26,6 +26,8 @@ class InventoryPage:
             card = self.product_card(product_name)
             card.add_to_cart()
         return self
+    
+    
 
 
 
