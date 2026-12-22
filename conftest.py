@@ -2,6 +2,7 @@ from  playwright.sync_api import Playwright, Page
 from pages.inventory_page import InventoryPage
 from pages.login_page import LoginPage
 import pytest
+import config
 
 SESSION_COOKIE = "session-username"
 
@@ -18,7 +19,7 @@ def login_page(page: Page) -> LoginPage:
 
 @pytest.fixture
 def logged_in_page(page: Page, base_url: str):
-    page.context.add_cookies([{"name": SESSION_COOKIE, "value": "standard_user", "url": base_url}])
+    page.context.add_cookies([{"name": SESSION_COOKIE, "value": config.SAUCE_USERNAME, "url": base_url}])
     return page
 
 @pytest.fixture
