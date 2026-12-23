@@ -1,4 +1,5 @@
 from playwright.sync_api import expect
+from utils import parse_product_price
 import pytest
 
 PRODUCTS = [
@@ -29,3 +30,15 @@ def test_add_to_cart_updates_badge(inventory_page):
     expect(cart_badge, "Cart badge value should be 2 after adding exactly 2 products to cart").to_have_text("2")
 
 
+def test_sort_by_price_low_to_high(inventory_page):
+
+    # Assert that 6 inventory products are loaded
+    expect(inventory_page.inventory_items).to_have_count(6)
+    # Get the initial price order and create the final/expected one
+    initial_order = inventory_page.item_prices.all_inner_texts()
+    expected_order = sorted(initial_order, key=parse_product_price)
+    # Select the sorting filter/optiion
+    inventory_page.product_sort("Price (low to high)")
+    expect(inventory_page.active_sort_option).to_have_text("Price (low to high)")
+    # Assert the price list is the same with the expected one after the sorting
+    expect(inventory_page.item_prices).to_have_text(expected_order)

@@ -9,8 +9,10 @@ class InventoryPage:
         self.page = page
         self.title = page.get_by_text("Products", exact=True)
         self.inventory_items = page.get_by_test_id("inventory-item")
+        self.item_prices = page.get_by_test_id("inventory-item-price")
         self.header = HeaderComponent(page)
-
+        self.sort_dropdown = page.get_by_test_id("product-sort-container")
+        self.active_sort_option = page.get_by_test_id("active-option")
 
     def navigate(self):
         self.page.goto(self.PATH)
@@ -27,7 +29,11 @@ class InventoryPage:
             card.add_to_cart()
         return self
     
+    def product_sort(self, option: str):
+        self.sort_dropdown.select_option(label=option)
+        return self
     
+
 
 
 
