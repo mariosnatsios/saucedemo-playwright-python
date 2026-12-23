@@ -10,6 +10,7 @@ class InventoryPage:
         self.title = page.get_by_text("Products", exact=True)
         self.inventory_items = page.get_by_test_id("inventory-item")
         self.item_prices = page.get_by_test_id("inventory-item-price")
+        self.item_names = page.get_by_test_id("inventory-item-name")
         self.header = HeaderComponent(page)
         self.sort_dropdown = page.get_by_test_id("product-sort-container")
         self.active_sort_option = page.get_by_test_id("active-option")
