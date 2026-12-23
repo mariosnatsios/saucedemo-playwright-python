@@ -13,10 +13,18 @@ class LoginPage:
     def navigate(self):
         self.page.goto(self.PATH)
         return self
-
-    def login(self, username, password):
+    
+    def submit_login_credentials(self, username, password):
         self.username_input.fill(username)
         self.password_input.fill(password)
         self.login_button.click()
+
+
+    def login(self, username, password):
+        self.submit_login_credentials(username, password)
         return InventoryPage(self.page)
 
+
+    def login_fail(self, username, password):
+        self.submit_login_credentials(username, password)
+        return self

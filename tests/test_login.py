@@ -3,8 +3,25 @@ from pages.login_page import LoginPage
 import pytest
 import config
 
+#---------------------------- HAPPY -----------------------------------
 @pytest.mark.smoke
 def test_login_standard_user(login_page: LoginPage, base_url: str):
     inventory = login_page.login(config.SAUCE_USERNAME, config.SAUCE_PASSWORD)
     expect(inventory.page).to_have_url(f"{base_url}{inventory.PATH}")
     expect(inventory.title).to_be_visible()
+
+#------------------------------ NEGATIVE -------------------------------
+login_data = [
+    ("", "", "Epic sadface: Username is required"),
+    ("username", "", "Epic sadface: Password is required"),
+    ("username", "password", "Epic sadface: Username and password do not match any user in this service"),
+    ("locked_out_user", config.SAUCE_PASSWORD, "Epic sadface: Sorry, this user has been locked out.")
+
+]
+
+@pytest.mark.parametrize("username, password, error_message", login_data)
+def test_login_failures(login_page: LoginPage, username, password, error_message):
+    # Fill login form and submit
+    login_page.login_fail(username, password)
+    # Assert error message
+    expect(login_page.error_message).to_have_text(error_message)
