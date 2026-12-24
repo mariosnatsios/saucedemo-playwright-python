@@ -25,5 +25,16 @@ jobs:
         env:
           SAUCE_USERNAME: ${{vars.SAUCE_USERNAME}}
           SAUCE_PASSWORD: ${{secrets.SAUCE_PASSWORD}}
-        run: pytest
+        run: pytest -video retain-on-failure
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/artifact@v7
+        with:
+          name: test_run_reports
+          path: |
+            reports/
+            test_results/
+          retention-days: 3
+
   
