@@ -56,7 +56,7 @@ checkout_data = [
     ("first", "last", "", "Error: Postal Code is required"),
 ]
 
-@pytest.mark.parametrize("firstname, lastname, zipcode, error_message", checkout_data, ids = ["empty_all","empty_username", "empty password", "empty_zipcode"])
+@pytest.mark.parametrize("firstname, lastname, zipcode, error_message", checkout_data, ids = ["empty_all","empty_firstname", "empty_lastname", "empty_zipcode"])
 def test_checkout_fails(checkout_info_page: CheckoutInformationPage, firstname, lastname, zipcode, error_message):
     # Fill checkout information form and submit
     checkout_info_page.submit_checkout_information_fail(firstname, lastname, zipcode)
