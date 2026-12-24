@@ -29,9 +29,9 @@ jobs:
 
       - name: Upload test reports
         if: always()
-        uses: actions/artifact@v7
+        uses: actions/upload-artifact@v7
         with:
-          name: test_run_reports
+          name: test_reports
           path: |
             reports/
             test_results/
