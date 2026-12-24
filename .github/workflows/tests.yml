@@ -1,0 +1,26 @@
+name: E2e tests
+
+on:
+  push
+
+jobs: 
+  test: 
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@7
+
+      - name: Set up Python
+        uses: actions/setup-python@7
+        with:
+            python-version: "3.15"
+
+      - name: Install Dependencies
+        run: pip -r requirements.txt
+
+      - name: Browser Installation
+        run: pip install playwright
+
+      - name: Run testing suite
+        run: pytest
+  
