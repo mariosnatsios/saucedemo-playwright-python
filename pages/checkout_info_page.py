@@ -2,6 +2,8 @@ from playwright.sync_api import Page
 from pages.checkout_overview_page import CheckoutOverviewPage
 
 class CheckoutInformationPage():
+    PATH = "/checkout-step-one.html"
+
     def __init__(self, page: Page):
         self.page = page
         self.title = page.get_by_text("Checkout: Your Information")
@@ -10,6 +12,8 @@ class CheckoutInformationPage():
         self.postal_code_input = page.get_by_placeholder("Postal Code")
         self.cancel_button = page.get_by_role('button', name='Cancel')
         self.continue_button = page.get_by_role('button', name='Continue')
+        self.error_message = page.get_by_role("alert")
+
 
 
     def cancel_checkout_info(self):

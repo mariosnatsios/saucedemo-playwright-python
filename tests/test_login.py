@@ -19,7 +19,7 @@ login_data = [
 
 ]
 
-@pytest.mark.parametrize("username, password, error_message", login_data)
+@pytest.mark.parametrize("username, password, error_message", login_data, ids=["empty_username", "empty_password", "wrong_password", "locked_out"],)
 def test_login_failures(login_page: LoginPage, username, password, error_message):
     # Fill login form and submit
     login_page.login_fail(username, password)
