@@ -2,4 +2,5 @@ playwright==1.66.0
 pytest==9.2.0
 pytest-playwright==0.10.0
 python-dotenv==1.2.4
+pytest-base-url==2.1.0
 pytest-html==4.2.0
