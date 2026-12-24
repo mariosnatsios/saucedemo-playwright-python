@@ -24,6 +24,6 @@ jobs:
       - name: Run testing suite
         env:
           SAUCE_USERNAME: ${{vars.SAUCE_USERNAME}}
-          SAUCE_PASSWORD: ${{secrets.SAUCE_PASSOWRD}}
+          SAUCE_PASSWORD: ${{secrets.SAUCE_PASSWORD}}
         run: pytest
   
