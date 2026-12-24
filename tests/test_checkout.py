@@ -14,7 +14,7 @@ def test_complete_purchase(login_page: LoginPage):
     # Perform Login Step
     inventory_page = login_page.login(config.SAUCE_USERNAME, config.SAUCE_PASSWORD)
     # Check inventory products are loaded
-    expect(inventory_page.inventory_items).to_have_count(6)
+    expect(inventory_page.inventory_items, "Inventory products were not loaded!").to_have_count(6)
 
     # Apply price sorting: Lower to Higher
     expected_price_order = sorted(inventory_page.item_prices.all_inner_texts(), key=parse_product_price)
@@ -23,13 +23,14 @@ def test_complete_purchase(login_page: LoginPage):
     expect(inventory_page.item_prices, "Porducts seem to be not sorted by price!").to_have_text(expected_price_order)
 
     # Add the two cheapeast products to cart
-    two_cheapest = inventory_page.item_names.all_inner_texts()[:2]
-    inventory_page.add_products_to_cart(two_cheapest)
+    two_cheapest_names = inventory_page.item_names.all_inner_texts()[:2]
+    two_cheapest_prices = inventory_page.item_prices.all_inner_texts()[:2]
+    inventory_page.add_products_to_cart(two_cheapest_names)
     expect(inventory_page.header.cart_badge, "Cart badge should show 2").to_have_text("2")
 
     # Go to Cart page
     cart_page = inventory_page.header.open_cart()
-    expect(cart_page.cart_item_names, "Wrong products in cart").to_have_text(two_cheapest)
+    expect(cart_page.cart_item_names, "Wrong products in cart").to_have_text(two_cheapest_names)
 
     # Go to Checkout information page
     checkout_info_page = cart_page.checkout()
@@ -39,13 +40,13 @@ def test_complete_purchase(login_page: LoginPage):
     checkout_overview_page = checkout_info_page.submit_checkout_information("John", "Rambo", "666")
     expect(checkout_overview_page.title, "Checkot overview was not loaded ").to_be_visible()
 
-    # Check the Item total cost
-    expected_item_total = parse_product_price(checkout_overview_page.item_prices.nth(0).inner_text()) + parse_product_price(checkout_overview_page.item_prices.nth(1).inner_text())
+    # Check the Item total cost using the inital prices from the inventory page
+    expected_item_total = parse_product_price(two_cheapest_prices[0]) + parse_product_price(two_cheapest_prices[1])
     expect(checkout_overview_page.item_total).to_have_text(f"Item total: ${expected_item_total}")
 
     # Hit Finish and assert Thank you message
     checkout_complete_page = checkout_overview_page.finish_checkout()
-    expect(checkout_complete_page.thanks_message).to_be_visible()
+    expect(checkout_complete_page.thanks_message, "Confirmation message is wrong or missing!").to_be_visible()
 
 # ---------------------------- NEGATIVE ----------------------------------------------------------------
 
