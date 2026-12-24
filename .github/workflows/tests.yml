@@ -25,7 +25,7 @@ jobs:
         env:
           SAUCE_USERNAME: ${{vars.SAUCE_USERNAME}}
           SAUCE_PASSWORD: ${{secrets.SAUCE_PASSWORD}}
-        run: pytest -video retain-on-failure
+        run: pytest --video retain-on-failure
 
       - name: Upload test reports
         if: always()
