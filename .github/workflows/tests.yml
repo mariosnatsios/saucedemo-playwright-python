@@ -1,4 +1,4 @@
-name: E2e tests
+name: Rub E2E tests
 
 on:
   push
