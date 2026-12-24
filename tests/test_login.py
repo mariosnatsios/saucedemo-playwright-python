@@ -25,3 +25,13 @@ def test_login_failures(login_page: LoginPage, username, password, error_message
     login_page.login_fail(username, password)
     # Assert error message
     expect(login_page.error_message).to_have_text(error_message)
+
+
+def test_login_error_can_be_dismissed(login_page: LoginPage):
+    login_page.login_fail("", "")
+    # Error must exist before we dismiss it
+    expect(login_page.error_message, "Error should appear after a failed login").to_be_visible()
+    # Press the x button and dismiss the error
+    login_page.dismiss_error()
+    # Assert error message is now hidden
+    expect(login_page.error_message, "Error should disappear after dismissing it").to_be_hidden()

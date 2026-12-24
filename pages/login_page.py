@@ -9,6 +9,7 @@ class LoginPage:
         self.password_input = page.get_by_placeholder("Password")
         self.login_button = page.get_by_role("button", name="Login")
         self.error_message = page.get_by_role("alert")
+        self.dismiss_error_button = page.get_by_role("button", name="Dismiss error")
 
     def navigate(self):
         self.page.goto(self.PATH)
@@ -27,4 +28,8 @@ class LoginPage:
 
     def login_fail(self, username, password):
         self.submit_login_credentials(username, password)
+        return self
+
+    def dismiss_error(self):
+        self.dismiss_error_button.click()
         return self
