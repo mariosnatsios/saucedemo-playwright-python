@@ -22,5 +22,8 @@ jobs:
         run: pip install playwright
 
       - name: Run testing suite
+        env:
+          SAUCE_USERNAME: ${{vars.SAUCE_USERNAME}}
+          SAUCE_PASSWORD: ${{secrets.SAUCE_PASSOWRD}}
         run: pytest
   

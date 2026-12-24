@@ -8,7 +8,7 @@ def _get_required_env(name: str):
     env_value = os.getenv(name)
 
     if not env_value:
-        raise ValueError(f"Enviromental variable {name} is missing!"
+        raise ValueError(f"Enviroment variable {name} is missing!"
                         "Please copy .env.example to .env and fill it in.")
     
     return env_value
