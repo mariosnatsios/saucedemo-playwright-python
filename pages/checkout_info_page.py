@@ -14,7 +14,9 @@ class CheckoutInformationPage():
         self.continue_button = page.get_by_role('button', name='Continue')
         self.error_message = page.get_by_role("alert")
 
-
+    def navigate(self):
+        self.page.goto(self.PATH)
+        return self
 
     def cancel_checkout_info(self):
         from pages.cart_page import CartPage
@@ -31,3 +33,8 @@ class CheckoutInformationPage():
         checkout_info_page = self.fill_checkout_information(firstname, lastname, zipcode)
         checkout_info_page.continue_button.click()
         return CheckoutOverviewPage(self.page)
+    
+    def submit_checkout_information_fail(self, firstname, lastname, zipcode):
+        checkout_info_page = self.fill_checkout_information(firstname, lastname, zipcode)
+        checkout_info_page.continue_button.click()
+        return self

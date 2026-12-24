@@ -1,9 +1,12 @@
 from playwright.sync_api import expect
 from pages.login_page import LoginPage
+from pages.checkout_info_page import CheckoutInformationPage
 import pytest
 import config
 from utils import parse_product_price
 
+
+# ----------------------------- HAPPY --------------------------------------------
 @pytest.mark.smoke
 def test_complete_purchase(login_page: LoginPage):
     """FULL FLOW"""
@@ -43,3 +46,19 @@ def test_complete_purchase(login_page: LoginPage):
     # Hit Finish and assert Thank you message
     checkout_complete_page = checkout_overview_page.finish_checkout()
     expect(checkout_complete_page.thanks_message).to_be_visible()
+
+# ---------------------------- NEGATIVE ----------------------------------------------------------------
+
+checkout_data = [
+    ("", "", "", "Error: First Name is required"),
+    ("", "last", "123", "Error: First Name is required" ),
+    ("first", "", "123", "Error: Last Name is required"),
+    ("first", "last", "", "Error: Postal Code is required"),
+]
+
+@pytest.mark.parametrize("firstname, lastname, zipcode, error_message", checkout_data, ids = ["empty_all","empty_username", "empty password", "empty_zipcode"])
+def test_checkout_fails(checkout_info_page: CheckoutInformationPage, firstname, lastname, zipcode, error_message):
+    # Fill checkout information form and submit
+    checkout_info_page.submit_checkout_information_fail(firstname, lastname, zipcode)
+    # Asser error message
+    expect(checkout_info_page.error_message).to_have_text(error_message)
