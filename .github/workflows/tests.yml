@@ -34,7 +34,7 @@ jobs:
           name: test_reports
           path: |
             reports/
-            test_results/
+            test-results/
           retention-days: 3
 
   
