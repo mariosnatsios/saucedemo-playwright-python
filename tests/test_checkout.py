@@ -28,9 +28,10 @@ def test_complete_purchase(login_page: LoginPage):
     inventory_page.add_products_to_cart(two_cheapest_names)
     expect(inventory_page.header.cart_badge, "Cart badge should show 2").to_have_text("2")
 
-    # Go to Cart page
+    # Go to Cart page and check that it contains the initially selected products
     cart_page = inventory_page.header.open_cart()
     expect(cart_page.cart_item_names, "Wrong products in cart").to_have_text(two_cheapest_names)
+    expect(cart_page.cart_item_prices, "Wrong product prices in cart").to_have_text(two_cheapest_prices)
 
     # Go to Checkout information page
     checkout_info_page = cart_page.checkout()
