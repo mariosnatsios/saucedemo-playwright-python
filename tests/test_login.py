@@ -7,8 +7,8 @@ import config
 @pytest.mark.smoke
 def test_login_standard_user(login_page: LoginPage, base_url: str):
     inventory = login_page.login(config.SAUCE_USERNAME, config.SAUCE_PASSWORD)
-    expect(inventory.page).to_have_url(f"{base_url}{inventory.PATH}")
-    expect(inventory.title).to_be_visible()
+    expect(inventory.page, "Login should lead to the inventory page").to_have_url(f"{base_url}{inventory.PATH}")
+    expect(inventory.title, "Inventory title should be visible after login").to_be_visible()
 
 #------------------------------ NEGATIVE -------------------------------
 login_data = [
@@ -24,7 +24,7 @@ def test_login_failures(login_page: LoginPage, username, password, error_message
     # Fill login form and submit
     login_page.login_fail(username, password)
     # Assert error message
-    expect(login_page.error_message).to_have_text(error_message)
+    expect(login_page.error_message, "Login error message not visible").to_have_text(error_message)
 
 
 def test_login_error_can_be_dismissed(login_page: LoginPage):
