@@ -18,7 +18,7 @@ def test_inventory_not_accessible_after_logout(inventory_page, base_url):
     # Assert the error message visible in login form
     expect(login_page.error_message, "Error message should be visible").to_have_text("Epic sadface: You can only access '/inventory.html' when you are logged in.")
     # Assert tha the page url is still the one of login page
-    expect(login_page.page, "After logout we should remain to login page").to_have_url(f"{base_url}{login_page.PATH}")
+    expect(login_page.page, "After logout we should stay on login page").to_have_url(f"{base_url}{login_page.PATH}")
 
 
 def test_close_menu_hides_it(inventory_page):

@@ -24,7 +24,7 @@ def test_login_failures(login_page: LoginPage, username, password, error_message
     # Fill login form and submit
     login_page.login_fail(username, password)
     # Assert error message
-    expect(login_page.error_message, "Login error message not visible").to_have_text(error_message)
+    expect(login_page.error_message, "Login error message is wrong or missing").to_have_text(error_message)
 
 
 def test_login_error_can_be_dismissed(login_page: LoginPage):

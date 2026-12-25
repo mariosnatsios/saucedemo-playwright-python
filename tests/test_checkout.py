@@ -38,11 +38,11 @@ def test_complete_purchase(login_page: LoginPage):
 
     # Fill the checkout form and submit it
     checkout_overview_page = checkout_info_page.submit_checkout_information("John", "Rambo", "666")
-    expect(checkout_overview_page.title, "Checkot overview was not loaded ").to_be_visible()
+    expect(checkout_overview_page.title, "Checkout overview was not loaded ").to_be_visible()
 
     # Check the Item total cost using the inital prices from the inventory page
     expected_item_total = parse_product_price(two_cheapest_prices[0]) + parse_product_price(two_cheapest_prices[1])
-    expect(checkout_overview_page.item_total).to_have_text(f"Item total: ${expected_item_total}")
+    expect(checkout_overview_page.item_total, "Item total should equal the sum of the 2 cheapest inventory products").to_have_text(f"Item total: ${expected_item_total}")
 
     # Hit Finish and assert Thank you message
     checkout_complete_page = checkout_overview_page.finish_checkout()
@@ -62,4 +62,4 @@ def test_checkout_fails(checkout_info_page: CheckoutInformationPage, firstname, 
     # Fill checkout information form and submit
     checkout_info_page.submit_checkout_information_fail(firstname, lastname, zipcode)
     # Asser error message
-    expect(checkout_info_page.error_message).to_have_text(error_message)
+    expect(checkout_info_page.error_message, "Checkout should fail with the correct error message").to_have_text(error_message)
