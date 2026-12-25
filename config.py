@@ -1,14 +1,14 @@
 import os
 from dotenv import load_dotenv
 
-# Reads the .env file end exports the enviroment parameters to terminal
+# Reads the .env file end exports the enviroment parameters
 load_dotenv()
 
 def _get_required_env(name: str):
     env_value = os.getenv(name)
 
     if not env_value:
-        raise ValueError(f"Enviroment variable {name} is missing!"
+        raise ValueError(f"Environment variable {name} is missing! "
                         "Please copy .env.example to .env and fill it in.")
     
     return env_value
