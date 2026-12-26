@@ -1,11 +1,18 @@
 name: Run E2E tests
 
 on:
-  push
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 3 * * *" 
+  workflow_dispatch:
 
 jobs: 
   test: 
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Get the code
         uses: actions/checkout@v7
@@ -25,8 +32,12 @@ jobs:
         env:
           SAUCE_USERNAME: ${{vars.SAUCE_USERNAME}}
           SAUCE_PASSWORD: ${{secrets.SAUCE_PASSWORD}}
-        run: pytest --video retain-on-failure
-
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            pytest -m smoke --video retain-on-failure
+          else
+            pytest --video retain-on-failure
+          fi
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v7
