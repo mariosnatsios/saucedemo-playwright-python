@@ -32,8 +32,12 @@ jobs:
         env:
           SAUCE_USERNAME: ${{vars.SAUCE_USERNAME}}
           SAUCE_PASSWORD: ${{secrets.SAUCE_PASSWORD}}
-        run: pytest --video retain-on-failure
-
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            pytest -m smoke --video retain-on-failure
+          else
+            pytest --video retain-on-failure
+          fi
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v7
