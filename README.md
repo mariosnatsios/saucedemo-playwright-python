@@ -37,8 +37,12 @@ To view a trace, open its `trace.zip` at [trace.playwright.dev](https://trace.pl
 
 ## CI
 
-GitHub Actions runs all tests on every push and also records a video of each failed test. The reports are kept for 3 days in the `test_reports` artifact.
+GitHub Actions runs:
 
+- the smoke tests on every pull request
+- all tests on every push to `main`, every night, and on demand
+
+It also records a video of each failed test. The reports are kept for 3 days in the `test_reports` artifact.
 ## Structure
 
 ```text
