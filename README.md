@@ -28,6 +28,18 @@ pytest tests/test_login.py    # one file
 pytest --headed               # with a visible browser
 ```
 
+## Run with Docker
+
+Only Docker is needed. Python and the browser are already in the image.
+
+```bash
+git clone https://github.com/mariosnatsios/saucedemo-playwright-python.git
+cd saucedemo-playwright-python
+cp .env.example .env
+docker build -t saucedemo-tests .
+docker run --rm --env-file .env saucedemo-tests
+```
+
 ## Reports
 
 - `reports/report.html`: HTML report of the last run
@@ -43,6 +55,7 @@ GitHub Actions runs:
 - all tests on every push to `main`, every night, and on demand
 
 It also records a video of each failed test. The reports are kept for 3 days in the `test_reports` artifact.
+
 ## Structure
 
 ```text
@@ -54,6 +67,7 @@ conftest.py           shared fixtures
 config.py             reads the credentials from environment variables
 utils.py              price parsing
 pytest.ini            base URL, markers and report options
+Dockerfile            runs the tests in a container
 ```
 
 ## Tech stack
